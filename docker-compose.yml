@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # 容器内用卷挂载的路径，避免把模型和索引打进镜像
+      RAG_PATHS__INDEX_DIR: /app/data/index
+      RAG_PATHS__DB_PATH: /app/data/index/rag.db
+      RAG_EMBEDDING__CACHE_DIR: /app/models
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    restart: unless-stopped
+
+  ui:
+    build: .
+    command:
+      - streamlit
+      - run
+      - frontend/streamlit_app.py
+      - --server.port=8501
+      - --server.address=0.0.0.0
+    environment:
+      RAG_API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    restart: unless-stopped

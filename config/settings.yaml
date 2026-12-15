@@ -1,0 +1,83 @@
+# 非敏感配置。敏感项（API Key / Base URL）只从环境变量读，见 .env.example。
+# 所有字段都会被 pydantic 校验，写错字段名会直接启动失败（extra=forbid）。
+
+app:
+  name: Enterprise Knowledge Base RAG
+  version: 0.1.0
+  log_level: INFO
+
+paths:
+  data_dir: data
+  corpus_dir: data/corpus
+  index_dir: data/index
+  db_path: data/index/rag.db
+
+chunking:
+  strategy: recursive          # fixed | recursive | sliding
+  size: 512                    # 按"字符数"计，不是 token
+  overlap: 64
+  min_chunk_chars: 20          # 清洗后短于该值的块直接丢弃
+  separators:                  # recursive 策略的分隔符优先级，从粗到细
+    - "\n\n"
+    - "\n"
+    - "。"
+    - "！"
+    - "？"
+    - "；"
+    - "，"
+    - " "
+    - ""
+
+embedding:
+  provider: bge
+  model: BAAI/bge-small-zh-v1.5
+  dim: 512
+  normalize: true
+  batch_size: 32
+  device: cpu                  # 有 CUDA 时改 cuda
+  query_prefix: ""             # 查询侧指令前缀，按模型卡填写；空表示不加
+  cache_dir: models
+  max_seq_length: 512          # token 数上限（不是字符数），BGE 原生 512
+  revision: main               # HF revision，固定模型版本，写进索引元数据
+  local_files_only: false      # true 表示只用本地缓存，不联网
+  cache_enabled: false         # 默认关闭；build_index 会显式打开
+  cache_backend: sqlite        # memory | sqlite
+  cache_path: data/cache/embeddings.db
+  cache_max_entries: 50000     # 仅 memory 后端有效
+
+retrieval:
+  dense_top_n: 20
+  sparse_top_n: 20
+  tokenizer: char_bigram       # char_bigram（零依赖）| jieba（需安装）
+  sparse_k1: 1.5               # BM25 词频饱和参数
+  sparse_b: 0.75               # BM25 文档长度归一参数
+  score_threshold: 0.35        # dense 余弦相似度下限，低于此值不进候选池
+  fusion: rrf                  # rrf | weighted
+  rrf_k: 60
+  hybrid_alpha: 0.5            # weighted 模式下 dense 的权重
+  rerank: true
+  rerank_provider: bge        # bge | fake
+  rerank_model: BAAI/bge-reranker-base
+  rerank_batch_size: 16
+  rerank_max_length: 512
+  rerank_score_type: sigmoid  # sigmoid | logit
+  rerank_top_n: 20
+  final_top_k: 5
+  evidence_gate: 0.2           # rerank 最高分低于此值 → 直接拒答，不调 LLM
+
+generation:
+  base_url: ""                 # 留空则读环境变量 OPENAI_BASE_URL
+  model: ""                    # 留空则读环境变量 OPENAI_MODEL
+  api_key_env: OPENAI_API_KEY
+  temperature: 0.2
+  max_tokens: 800
+  max_context_tokens: 3000
+  max_history_turns: 4
+  timeout_s: 60
+  max_retries: 2
+  stream: true
+
+conversation:
+  rewrite_enabled: true
+  rewrite_model: ""            # 留空复用 generation.model
+  max_rewrite_chars: 200

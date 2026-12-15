@@ -1,0 +1,83 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# ---- 运行时数据 ----
+data/index/
+data/corpus/tmp/
+*.db
+*.sqlite3
+*.faiss
+*.npy
+*.pkl
+
+# ---- 模型缓存 ----
+models/
+.cache/
+*.bin
+*.safetensors
+
+# ---- 密钥 ----
+.env
+.env.*
+!.env.example
+
+# ---- 工具 ----
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# dsh 文件工具的临时锁文件（不应进版本库）
+.dsh-ops-update-*.lock
+
+# ---- 编辑器 ----
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Keep local credentials and generated files out of future commits.
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.log
+*.db*
+*.sqlite*
+*.pid
+*.bak
+secrets.*
+credentials.*
+.streamlit/secrets.toml
+.dsh-ops-update-*.lock
+.tmp*/
+.coverage*
+*.zip
+
+# Only publish sample documents and the small evaluation set.
+/data/*
+!/data/corpus/
+/data/corpus/*
+!/data/corpus/sample_handbook.md
+!/data/corpus/sample_travel_policy.txt
+!/data/golden/
+/data/golden/*
+!/data/golden/qa.jsonl
+!/data/golden/experiments.json

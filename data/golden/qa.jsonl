@@ -1,0 +1,13 @@
+# 每行一个 JSON。evidence 用原文子串标注，加载时解析成字符区间（找不到就报错）。
+{"qid": "q01", "question": "试用期最长可以约定多久？", "evidence": [{"filename": "sample_handbook.md", "text": "三年以上固定期限和无固定期限的劳动合同，试用期不得超过六个月"}]}
+{"qid": "q02", "question": "年假天数怎么算？", "evidence": [{"filename": "sample_handbook.md", "text": "满十年不满二十年的，年休假十天"}]}
+{"qid": "q03", "question": "请病假需要提供什么材料？", "evidence": [{"filename": "sample_handbook.md", "text": "病假需提供二级以上医院出具的诊断证明"}]}
+{"qid": "q04", "question": "产假有多少天？", "evidence": [{"filename": "sample_handbook.md", "text": "女职工生育享受九十八天产假"}]}
+{"qid": "q05", "question": "工资每月几号发？", "evidence": [{"filename": "sample_handbook.md", "text": "每月十五日发放上月工资"}]}
+{"qid": "q06", "question": "公积金的缴存比例是多少？", "evidence": [{"filename": "sample_handbook.md", "text": "公积金缴存比例为公司和个人各百分之七"}]}
+{"qid": "q07", "question": "竞业限制适用于哪些人、期限多久？", "evidence": [{"filename": "sample_handbook.md", "text": "竞业限制仅适用于高级管理人员、高级技术人员和其他负有保密义务的人员，期限不超过两年"}]}
+{"qid": "q08", "question": "出差住宿标准是多少？", "evidence": [{"filename": "sample_travel_policy.txt", "text": "一线城市住宿标准为每晚六百元"}]}
+{"qid": "q09", "question": "出差回来后多久要提交报销？", "evidence": [{"filename": "sample_travel_policy.txt", "text": "员工应在出差结束后十个工作日内提交报销申请"}]}
+{"qid": "q10", "question": "出差餐饮补贴标准是什么？", "evidence": [{"filename": "sample_travel_policy.txt", "text": "标准为每人每天一百二十元"}]}
+{"qid": "q11", "question": "公司是否提供股票期权？", "answerable": false, "category": "unanswerable", "evidence": []}
+{"qid": "q12", "question": "年会在每年几月举办？", "answerable": false, "category": "unanswerable", "evidence": []}
